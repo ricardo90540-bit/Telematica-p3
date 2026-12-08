@@ -163,7 +163,13 @@ public class GestorAlquileresApp {
         return contadorAlquileresCliente >= umbral; 
     }
 
+ // método para obtener los alquileres en orden ascendente según la fecha de inicioo.
+        // Devuelve un Arraylist.
 
+    
+        public void OrdenDefecha(){
+              
+              alquileres.stream().sorted((a,b)->a.getFechaInicio().compareTo(b.getFechaInicio())).forEach(System.out::println);}
 
 
 
@@ -300,7 +306,7 @@ public class GestorAlquileresApp {
         }
         return cliente;
     }
-    
+
     public Vehiculo seleccionarVehiculo(Cliente cliente){
         boolean seleccionado = false;
         Vehiculo vehiculo = null;
