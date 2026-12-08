@@ -1,7 +1,8 @@
 package pit2027;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class GestorAlquileresApp {
 
@@ -163,15 +164,46 @@ public class GestorAlquileresApp {
         return contadorAlquileresCliente >= umbral; 
     }
 
- // método para obtener los alquileres en orden ascendente según la fecha de inicioo.
-        // Devuelve un Arraylist.
-
-    
-        public void OrdenDefecha(){
+ // método para obtener los alquileres en orden ascendente según la fecha de inicio.
+ 
+     public void OrdenDefecha(){
               
-              alquileres.stream().sorted((a,b)->a.getFechaInicio().compareTo(b.getFechaInicio())).forEach(System.out::println);}
+         alquileres.stream().sorted((a,b)->a.getFechaInicio().compareTo(b.getFechaInicio())).forEach(System.out::println);}
+                 
+               public Alquiler alquiler;
 
+               // este método muestra la cantidad total de alquileres y filtra la cantidad según qué tipo de vehículos.
 
+              public void totalAlquileres1(){
+
+                System.out.println(alquileres.stream().count());
+                System.out.println("de los cuales pertenecen:");
+                System.out.println(alquileres.stream().filter(alquiler-> alquiler.getVehiculo().getTipo().
+                     equals("Turismo")).count()+ "de Turismo \n");
+
+                System.out.println(alquileres.stream().filter(alquiler-> alquiler.getVehiculo().getTipo().
+                    equals("Motocicleta")).count()+ "de Motocicleta \n");
+
+                System.out.println(alquileres.stream().filter(alquiler-> alquiler.getVehiculo().getTipo().
+                    equals("VehiculoIndustrial")).count()+ "de Vehiculo indistrial \n");
+
+            }
+
+// Método que muestra el total de alquileres y los agrupa por tipo de vehículo tipo Map.
+
+    public void totalAlquileres_Map(){
+
+         Map<String, Long> recuento = alquileres.stream()
+            .collect(Collectors.groupingBy( alquiler -> alquiler.getVehiculo().getTipo(),
+             Collectors.counting()
+                  ));
+
+             System.out.println("Total de alquileres: " + alquileres.size());
+             System.out.println("Recuento por tipo:");
+
+             recuento.forEach((tipo, cantidad) ->
+             System.out.println(tipo + ": " + cantidad));
+}
 
     /////////////////////////////////////////////////////////////////////////////////////
     // INTERFAZ DE USUARIO (CONSOLA) Y LÓGICA DE NEGOCIO
