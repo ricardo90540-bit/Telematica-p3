@@ -11,8 +11,8 @@ public class GestorAlquileresApp {
     // Para simplificar, vamos a definir un array de clientes y 
     // otro de vehículos dentro del gestor.
     // En una aplicación real estarían en una base de datos o en otra clase.
-    private Cliente[] clientes = new Cliente[10];
-    private Vehiculo[] vehiculos = new Vehiculo[100];
+   private ArrayList<Cliente> clientes = new  ArrayList<>();
+    private ArrayList<Vehiculo> vehiculos = new ArrayList<>();
 
 
     public GestorAlquileresApp() {
@@ -24,34 +24,33 @@ public class GestorAlquileresApp {
     // INICIALIZACIÓN DE CLIENTES Y VEHÍCULOS DE EJEMPLO
 
     // Definimos métodos privados para inicializar clientes y vehículos de ejemplo
-    private void inicializarClientes() {
-        clientes[0] = new Cliente("Clara Videncia", "001");
-        clientes[1] = new Cliente("Aitor Menta", "002");
-        clientes[2] = new Cliente("Lola Mento", "003");
-        clientes[3] = new Cliente("Armando Guerra", "004");
-        clientes[4] = new Cliente("Ana Lítica", "005");
-        clientes[5] = new Cliente("Carmelo Cotón", "006");
+      private void inicializarClientes() {
+        clientes.add(0, new Cliente("Clara Videncia", "001"));
+        clientes.add(1,new Cliente("Aitor Menta", "002"));
+        clientes.add(2,new Cliente("Lola Mento", "003"));
+        clientes.add(3,new Cliente("Armando Guerra", "004"));
+        clientes.add(4,new Cliente("Ana Lítica", "005"));
+        clientes.add(5, new Cliente("Carmelo Cotón", "006"));
     }
 
     private void inicializarVehiculos() {
-        vehiculos[0] = new Turismo("TNA2020", Categoria.NORMAL, 2020, 5, 450.0);
-        vehiculos[1] = new Motocicleta("MNA2021", Categoria.NORMAL, 2021, 200);
-        vehiculos[2] = new VehiculoIndustrial("CNA2019", Categoria.NORMAL, 2019, 1400, 2);
-        vehiculos[3] = new Turismo("TSA2024", Categoria.SUPERIOR, 2024, 5, 550.0);
-        vehiculos[4] = new Motocicleta("MSA2021", Categoria.SUPERIOR, 2021, 500);
-        vehiculos[5] = new VehiculoIndustrial("CSA2025", Categoria.SUPERIOR, 2025, 2400, 3);
-        vehiculos[6] = new Turismo("TEA2026", Categoria.ESPECIAL, 2026, 7, 650.0);
-        vehiculos[7] = new Motocicleta("MEA2026", Categoria.ESPECIAL, 2026, 1000);
-        vehiculos[8] = new VehiculoIndustrial("CEA2025", Categoria.ESPECIAL, 2025, 4400, 5);
+        vehiculos.add( new Turismo("TNA2020", Categoria.NORMAL, 2020, 5, 450.0));
+        vehiculos.add( new Motocicleta("MNA2021", Categoria.NORMAL, 2021, 200));
+        vehiculos.add( new VehiculoIndustrial("CNA2019", Categoria.NORMAL, 2019, 1400, 2));
+        vehiculos.add( new Turismo("TSA2024", Categoria.SUPERIOR, 2024, 5, 550.0));
+        vehiculos.add( new Motocicleta("MSA2021", Categoria.SUPERIOR, 2021, 500));
+        vehiculos.add( new VehiculoIndustrial("CSA2025", Categoria.SUPERIOR, 2025, 2400, 3));
+        vehiculos.add( new Turismo("TEA2026", Categoria.ESPECIAL, 2026, 7, 650.0));
+        vehiculos.add( new Motocicleta("MEA2026", Categoria.ESPECIAL, 2026, 1000));
+        vehiculos.add( new VehiculoIndustrial("CEA2025", Categoria.ESPECIAL, 2025, 4400, 5));
 
     }
 
     /////////////////////////////////////////////////////////////////////////////////////
     // MÉTODOS PARA GESTIONAR VEHÍCULOS
-
-     public Vehiculo[] obtenerVehiculos(String tipo) {
+   public Vehiculo[] obtenerVehiculos(String tipo) {
         
-        Vehiculo[] vehiculosFiltrados = new Vehiculo[vehiculos.length];
+        Vehiculo[] vehiculosFiltrados = new Vehiculo[vehiculos.size()];
         int contador = 0;
 
         for (Vehiculo vehiculo : vehiculos) {
@@ -62,6 +61,8 @@ public class GestorAlquileresApp {
             }
         }
 
+
+
         // Ajustar el tamaño del array para que solo contenga los vehículos encontrados
         Vehiculo[] resultado = new Vehiculo[contador];
         System.arraycopy(vehiculosFiltrados, 0, resultado, 0, contador);
@@ -71,7 +72,7 @@ public class GestorAlquileresApp {
 
     public Vehiculo[] obtenerVehiculos(String tipo, Categoria categoria) {
         
-        Vehiculo[] vehiculosFiltrados = new Vehiculo[vehiculos.length];
+       Vehiculo[] vehiculosFiltrados = new Vehiculo[vehiculos.size()];
         int contador = 0;
 
         for (Vehiculo vehiculo : vehiculos) {
@@ -81,6 +82,7 @@ public class GestorAlquileresApp {
                 }
             }
         }
+
 
         // Ajustar el tamaño del array para que solo contenga los vehículos encontrados
         Vehiculo[] resultado = new Vehiculo[contador];
@@ -277,9 +279,9 @@ public class GestorAlquileresApp {
         while (!seleccionado) {
         
             System.out.println("Bienvenido al Gestor de Alquileres");
-            for (int i = 0; i < clientes.length; i++) {
-                if (clientes[i] != null) {
-                    System.out.println(i + " ---> " + clientes[i].getNombre() + " - " + clientes[i].getDni());
+            for (Cliente c: clientes) {
+                if (clientes.isEmpty()) {
+                    System.out.println(c);
                 }
             }
             System.out.println("Identífiquese como cliente con su número de cliente (-1 para salir):");
@@ -287,18 +289,18 @@ public class GestorAlquileresApp {
             if (numeroCliente == -1) {
                 return null;
             }
-            else if (numeroCliente < 0 || numeroCliente >= clientes.length || clientes[numeroCliente] == null) {
+            else if (numeroCliente < 0 || numeroCliente >= clientes.size() || clientes.get(numeroCliente) == null) {
                 System.out.println("identificarCliente:Número de cliente inválido.");
                 return null;
             }
             else{
                 seleccionado = true;
-                cliente = clientes[numeroCliente];
+                cliente = clientes.get(numeroCliente);
             }
         }
         return cliente;
     }
-
+    
     public Vehiculo seleccionarVehiculo(Cliente cliente){
         boolean seleccionado = false;
         Vehiculo vehiculo = null;
