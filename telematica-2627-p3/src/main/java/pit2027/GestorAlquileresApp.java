@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+
 public class GestorAlquileresApp {
 
     public static final int PRECIO_BASE = 50;
@@ -204,6 +205,48 @@ public class GestorAlquileresApp {
              recuento.forEach((tipo, cantidad) ->
              System.out.println(tipo + ": " + cantidad));
 }
+    
+    //Filtros:
+    //Filtran el Arraylist de alquileres según cliente,vehículo,fecha de inicio y combinaciones.
+
+    public void FiltrarPorCliente(Cliente Elcliente){
+        
+        alquileres.stream().filter(a -> (a.getCliente().equals(Elcliente))).forEach(System.out::println);   
+    }
+
+     public void FiltrarPorTipoDeVehiculo(String Elvehiculo){
+        
+        alquileres.stream().filter(a -> (a.getVehiculo().getTipo().equals(Elvehiculo))).forEach(System.out::println);   
+    }
+    
+    public void FiltrarPorFechaInicio(LocalDate fecha1, LocalDate fecha2) {
+
+        alquileres.stream().filter(a -> !a.getFechaInicio().isBefore(fecha1) 
+                && !a.getFechaInicio().isAfter(fecha2)).forEach(System.out::println);
+}
+
+    public void FiltrarPorClienteTipo(Cliente Elcliente, String Elvehiculo){
+        
+        alquileres.stream().filter(a -> (a.getCliente().equals(Elcliente)) 
+                 && (a.getVehiculo().getTipo().equals(Elvehiculo) )).forEach(System.out::println);   
+    }
+
+    public void FiltrarPorClienteFechas(Cliente Elcliente, LocalDate fecha1, LocalDate fecha2) {
+
+    alquileres.stream()
+        .filter(a -> a.getCliente().equals(Elcliente)
+                  && !a.getFechaInicio().isBefore(fecha1) && !a.getFechaInicio().isAfter(fecha2))
+                      .forEach(System.out::println);
+}
+ 
+     public void FiltrarPorTipoFechas(String Elvehiculo, LocalDate fecha1, LocalDate fecha2) {
+
+    alquileres.stream()
+        .filter(a -> a.getVehiculo().getTipo().equals(Elvehiculo)
+                  && !a.getFechaInicio().isBefore(fecha1) && !a.getFechaInicio().isAfter(fecha2))
+        .forEach(System.out::println);
+}
+
 
     /////////////////////////////////////////////////////////////////////////////////////
     // INTERFAZ DE USUARIO (CONSOLA) Y LÓGICA DE NEGOCIO
