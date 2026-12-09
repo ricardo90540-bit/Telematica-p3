@@ -50,47 +50,38 @@ public class GestorAlquileresApp {
 
     /////////////////////////////////////////////////////////////////////////////////////
     // MÉTODOS PARA GESTIONAR VEHÍCULOS
-   public Vehiculo[] obtenerVehiculos(String tipo) {
+   public ArrayList<Vehiculo> obtenerVehiculos(String tipo) {
         
-        Vehiculo[] vehiculosFiltrados = new Vehiculo[vehiculos.size()];
+        ArrayList<Vehiculo> vehiculosFiltrados = new ArrayList<>();
         int contador = 0;
 
         for (Vehiculo vehiculo : vehiculos) {
             if (vehiculo != null) {
                 if (vehiculo.getTipo().equals(tipo)) {
-                    vehiculosFiltrados[contador++] = vehiculo;
+                    vehiculosFiltrados.add(vehiculo);
                 }
             }
         }
-
-
-
-        // Ajustar el tamaño del array para que solo contenga los vehículos encontrados
-        Vehiculo[] resultado = new Vehiculo[contador];
-        System.arraycopy(vehiculosFiltrados, 0, resultado, 0, contador);
-        return resultado;
+          return vehiculosFiltrados;
     }   
 
-
-    public Vehiculo[] obtenerVehiculos(String tipo, Categoria categoria) {
+    public ArrayList<Vehiculo> obtenerVehiculos(String tipo, Categoria categoria){
         
-       Vehiculo[] vehiculosFiltrados = new Vehiculo[vehiculos.size()];
-        int contador = 0;
+       ArrayList<Vehiculo> vehiculosFiltrados = new ArrayList<>(); 
 
         for (Vehiculo vehiculo : vehiculos) {
             if (vehiculo != null) {
                 if (vehiculo.getTipo().equals(tipo) && vehiculo.getCategoria() == categoria) {
-                    vehiculosFiltrados[contador++] = vehiculo;
+                   vehiculosFiltrados.add(vehiculo);
                 }
             }
+            
         }
+                        return vehiculosFiltrados;
 
-
-        // Ajustar el tamaño del array para que solo contenga los vehículos encontrados
-        Vehiculo[] resultado = new Vehiculo[contador];
-        System.arraycopy(vehiculosFiltrados, 0, resultado, 0, contador);
-        return resultado;
     }
+    
+    
 
     /////////////////////////////////////////////////////////////////////////////////////
     // MÉTODOS PARA GESTIONAR ALQUILERES
@@ -99,13 +90,9 @@ public class GestorAlquileresApp {
      * Agrega un nuevo alquiler al array de alquileres.
      * @param alquiler
      */
-      public void agregarAlquiler(Alquiler alquiler) {
-            if(alquileres.isEmpty()){
-                      alquileres.add(alquileres.size(), alquiler);}
-          else {
-            System.out.println("Alquileres vacíos; inserte valores");
-        }
-    }
+    public void agregarAlquiler(Alquiler alquiler) {
+    alquileres.add(alquiler);
+}
 
     /**
      * Devuelve un array con todos los alquileres registrados en el gestor.
@@ -120,17 +107,16 @@ public class GestorAlquileresApp {
      * @param cliente
      * @return
      */
-  public Alquiler[] obtenerAlquileres(Cliente cliente) {
-        Alquiler[] alquileresCliente = new Alquiler[alquileres.size()];
-        int contador = 0;
+  public ArrayList<Alquiler> obtenerAlquileres(Cliente cliente) {
+        ArrayList<Alquiler> alquileresCliente = new ArrayList<>();
         for (Alquiler alquiler : alquileres) {
             if (alquiler != null && alquiler.getCliente().equals(cliente)) {
-                alquileresCliente[contador++] = alquiler;
+                alquileresCliente.add(alquiler);
             }
         }
         // Ajustar el tamaño del array para que solo contenga los alquileres encontrados
-        Alquiler[] resultado = new Alquiler[contador];
-        System.arraycopy(alquileresCliente, 0, resultado, 0, contador);
+        ArrayList<Alquiler> resultado = new ArrayList<>();
+        resultado.addAll(alquileresCliente);
         return resultado;
     }
 
@@ -139,18 +125,17 @@ public class GestorAlquileresApp {
      * @param vehiculo
      * @return
      */
-  public Alquiler[] obtenerAlquileres(Vehiculo vehiculo) {
-        Alquiler[] alquileresVehiculo = new Alquiler[alquileres.size()];
-        int contador = 0;
+  public ArrayList<Alquiler> obtenerAlquileres(Vehiculo vehiculo) {
+        ArrayList<Alquiler> alquileresVehiculo = new ArrayList<>();
         for (Alquiler alquiler : alquileres) {
             if (alquiler != null && alquiler.getVehiculo().equals(vehiculo)) {
-                alquileresVehiculo[contador++] = alquiler;
+                alquileresVehiculo.add(alquiler);
             }
         }
 
         // Ajustar el tamaño del array para que solo contenga los alquileres encontrados
-        Alquiler[] resultado = new Alquiler[contador];
-        System.arraycopy(alquileresVehiculo, 0, resultado, 0, contador);
+        ArrayList<Alquiler> resultado = new ArrayList<>();
+        resultado.addAll(alquileresVehiculo);
         return resultado;
     }
 
@@ -338,7 +323,7 @@ public class GestorAlquileresApp {
                         System.out.println("opción no implementada");
                         break;              
                     case 3:
-                        Alquiler alqs [] = obtenerAlquileres(cliente);
+                        ArrayList<Alquiler> alqs = obtenerAlquileres(cliente);
                         for (Alquiler q: alqs){
                             System.out.print(q);
                         }
@@ -361,9 +346,9 @@ public class GestorAlquileresApp {
         
             System.out.println("Bienvenido al Gestor de Alquileres");
             for (Cliente c: clientes) {
-                if (clientes.isEmpty()) {
+                 
                     System.out.println(c);
-                }
+                
             }
             System.out.println("Identífiquese como cliente con su número de cliente (-1 para salir):");
             int numeroCliente = KeyBoard.readInt();
@@ -382,98 +367,105 @@ public class GestorAlquileresApp {
         return cliente;
     }
 
-    public Vehiculo seleccionarVehiculo(Cliente cliente){
-        boolean seleccionado = false;
-        Vehiculo vehiculo = null;
+    /**
+     * @param cliente
+     * @return
+     */
+ 
+public Vehiculo seleccionarVehiculo(Cliente cliente){
+    boolean seleccionado = false;
+    Vehiculo vehiculo = null;
 
-        while (!seleccionado) {
-        
-            System.out.println("Estimado Sr./Sra. " + cliente.getNombre());
-            System.out.println("Introduzca el número correspondiente al tipo de vehículo que desea alquilar:");
-            System.out.println("1. Turismo, 2. Motocicleta, 3. Vehículo Industrial: ");
+    ArrayList<Vehiculo> elegibles = new ArrayList<>();
 
-            int tipoVehiculo = KeyBoard.readInt();
-            String tipo = "";
-            Vehiculo [] elegibles = new Vehiculo[100];
+    while (!seleccionado) {
+    
+        System.out.println("Estimado Sr./Sra. " + cliente.getNombre());
+        System.out.println("Introduzca el número correspondiente al tipo de vehículo que desea alquilar:");
+        System.out.println("1. Turismo, 2. Motocicleta, 3. Vehículo Industrial: ");
 
-            switch (tipoVehiculo) {
-                case 1:
-                    System.out.println("Ha seleccionado Turismo.");
-                    tipo = "Turismo";
-                    break;
-                case 2:
-                    System.out.println("Ha seleccionado Motocicleta.");
-                    tipo = "Motocicleta";
-                    break;
-                case 3:
-                    System.out.println("Ha seleccionado Vehículo Industrial.");
-                    tipo = "VehiculoIndustrial";
-                    break;
-                default:
-                    System.out.println("Opción inválida. Por favor, seleccione un tipo de vehículo válido.");
-                    continue; // Volver a pedir la selección
-            }
+        int tipoVehiculo = KeyBoard.readInt();
+        String tipo = "";
 
-            System.out.println("Vehiculos disponibles");
-
-            System.out.println("Estimado Sr./Sra. " + cliente.getNombre() + "\n seleccione categoría.");
-            System.out.println("Introduzca el número correspondiente a la categoría que desea alquilar:");
-            System.out.println("1. Normal, 2. Superior, 3. Especial, 4.Cualquiera: ");
-
-            int categoriaVehiculo = KeyBoard.readInt();
-
-            switch (categoriaVehiculo) {
-                case 1:
-                    System.out.println("Ha seleccionado Categoría Normal.");
-                    elegibles = obtenerVehiculos(tipo, Categoria.NORMAL);
-                    break;
-                case 2:
-                    System.out.println("Ha seleccionado Categoría Superior.");
-                    elegibles = obtenerVehiculos(tipo, Categoria.SUPERIOR);
-                    break;
-                case 3:
-                    System.out.println("Ha seleccionado Categoría Especial.");
-                    elegibles = obtenerVehiculos(tipo, Categoria.ESPECIAL);
-                    break;
-                case 4:
-                    System.out.println("Ha seleccionado cualquier categoría.");
-                    elegibles = obtenerVehiculos(tipo);
-                    break;
-                default:
-                    System.out.println("Categoría no válida.");
-                    continue;
-            }
-
-            if (elegibles.length == 0) {
-                System.out.println("No hay vehículos del tipo y categoría seleccionados.");
+        switch (tipoVehiculo) {
+            case 1:
+                System.out.println("Ha seleccionado Turismo.");
+                tipo = "Turismo";
+                break;
+            case 2:
+                System.out.println("Ha seleccionado Motocicleta.");
+                tipo = "Motocicleta";
+                break;
+            case 3:
+                System.out.println("Ha seleccionado Vehículo Industrial.");
+                tipo = "VehiculoIndustrial";
+                break;
+            default:
+                System.out.println("Opción inválida. Por favor, seleccione un tipo de vehículo válido.");
                 continue;
-            }
-
-            System.out.println("Coches elegibles");
-
-            for(int i = 0; i < elegibles.length; i++){
-                System.out.println(i + " ---> " + elegibles[i]);
-            }
-
-
-            System.out.println("Introduzca número coche (sólo si está disponible)");
-            int seleccion = KeyBoard.readInt();
-
-            if (seleccion < 0 || seleccion >= elegibles.length) {
-                System.out.println("Número de vehículo no válido.");
-                continue;
-            }
-
-            if (!elegibles[seleccion].isDisponible()) {         
-                System.out.println("El vehículo seleccionado no está disponible.");
-                continue;
-            }
-
-            vehiculo = elegibles[seleccion];
-            seleccionado = true;
         }
-        return vehiculo;
+
+        System.out.println("Vehiculos disponibles");
+
+        System.out.println("Estimado Sr./Sra. " + cliente.getNombre() + "\n seleccione categoría.");
+        System.out.println("Introduzca el número correspondiente a la categoría que desea alquilar:");
+        System.out.println("1. Normal, 2. Superior, 3. Especial, 4.Cualquiera: ");
+
+        int categoriaVehiculo = KeyBoard.readInt();
+
+        switch (categoriaVehiculo) {
+            case 1:
+                System.out.println("Ha seleccionado Categoría Normal.");
+                elegibles = this.obtenerVehiculos(tipo, Categoria.NORMAL);
+                break;
+            case 2:
+                System.out.println("Ha seleccionado Categoría Superior.");
+                elegibles = this.obtenerVehiculos(tipo, Categoria.SUPERIOR);
+                break;
+            case 3:
+                System.out.println("Ha seleccionado Categoría Especial.");
+                elegibles = this.obtenerVehiculos(tipo, Categoria.ESPECIAL);
+                break;
+            case 4:
+                System.out.println("Ha seleccionado cualquier categoría.");
+                elegibles = this.obtenerVehiculos(tipo);
+                break;
+            default:
+                System.out.println("Categoría no válida.");
+                continue;
+        }
+
+        if (elegibles.size() == 0) {
+            System.out.println("No hay vehículos del tipo y categoría seleccionados.");
+            continue;
+        }
+
+        System.out.println("Coches elegibles");
+
+        for(Vehiculo elegidos : elegibles ){
+            System.out.println(elegidos);
+        }
+
+        System.out.println("Introduzca número coche (sólo si está disponible)");
+        int seleccion = KeyBoard.readInt();
+
+        if (seleccion < 0 || seleccion >= elegibles.size()) {
+            System.out.println("Número de vehículo no válido.");
+            continue;
+        }
+
+        if (!elegibles.get(seleccion).isDisponible()) {         
+            System.out.println("El vehículo seleccionado no está disponible.");
+            continue;
+        }
+
+        vehiculo = elegibles.get(seleccion);
+        seleccionado = true;
     }
+
+    return vehiculo;
+}
+
 
     public void listarAlquileres (){
         System.out.println("Listado de alquileres");
