@@ -152,11 +152,13 @@ public class GestorAlquileresApp {
 
  // método para obtener los alquileres en orden ascendente según la fecha de inicio.
  
-     public void OrdenDefecha(){
+     public ArrayList<Alquiler> OrdenDefecha(){
               
-         alquileres.stream().sorted((a,b)->a.getFechaInicio().compareTo(b.getFechaInicio())).forEach(System.out::println);}
+         ArrayList<Alquiler> resultado = alquileres.stream().sorted((a,b)->a.getFechaInicio().compareTo(b.getFechaInicio())).collect(Collectors.toCollection(ArrayList::new));
+
+            return resultado;
                  
-               public Alquiler alquiler;
+            }
 
                // este método muestra la cantidad total de alquileres y filtra la cantidad según qué tipo de vehículos.
 
@@ -194,42 +196,49 @@ public class GestorAlquileresApp {
     //Filtros:
     //Filtran el Arraylist de alquileres según cliente,vehículo,fecha de inicio y combinaciones.
 
-    public void FiltrarPorCliente(Cliente Elcliente){
+    public ArrayList<Alquiler> FiltrarPorCliente(Cliente Elcliente){
         
-        alquileres.stream().filter(a -> (a.getCliente().equals(Elcliente))).forEach(System.out::println);   
-    }
+        ArrayList<Alquiler> filtrado = alquileres.stream().filter(a -> (a.getCliente().equals(Elcliente))).collect(Collectors.toCollection(ArrayList::new));
+            return filtrado;   }
+            
 
-     public void FiltrarPorTipoDeVehiculo(String Elvehiculo){
+     public ArrayList<Alquiler> FiltrarPorTipoDeVehiculo(String Elvehiculo){
         
-        alquileres.stream().filter(a -> (a.getVehiculo().getTipo().equals(Elvehiculo))).forEach(System.out::println);   
+        ArrayList<Alquiler> filtrado = alquileres.stream().filter(a -> (a.getVehiculo().getTipo().equals(Elvehiculo))).collect(Collectors.toCollection(ArrayList::new));
+        return filtrado;
     }
     
-    public void FiltrarPorFechaInicio(LocalDate fecha1, LocalDate fecha2) {
+    public ArrayList<Alquiler> FiltrarPorFechaInicio(LocalDate fecha1, LocalDate fecha2) {
 
-        alquileres.stream().filter(a -> !a.getFechaInicio().isBefore(fecha1) 
-                && !a.getFechaInicio().isAfter(fecha2)).forEach(System.out::println);
-}
-
-    public void FiltrarPorClienteTipo(Cliente Elcliente, String Elvehiculo){
-        
-        alquileres.stream().filter(a -> (a.getCliente().equals(Elcliente)) 
-                 && (a.getVehiculo().getTipo().equals(Elvehiculo) )).forEach(System.out::println);   
+        ArrayList<Alquiler> filtrado = alquileres.stream().filter(a -> !a.getFechaInicio().isBefore(fecha1) 
+                && !a.getFechaInicio().isAfter(fecha2)).collect(Collectors.toCollection(ArrayList::new));
+        return filtrado;
     }
 
-    public void FiltrarPorClienteFechas(Cliente Elcliente, LocalDate fecha1, LocalDate fecha2) {
+    public ArrayList<Alquiler> FiltrarPorClienteTipo(Cliente Elcliente, String Elvehiculo){
+        
+        ArrayList<Alquiler> filtrado = alquileres.stream().filter(a -> (a.getCliente().equals(Elcliente)) 
+                 && (a.getVehiculo().getTipo().equals(Elvehiculo) )).collect(Collectors.toCollection(ArrayList::new));
+        return filtrado;
+    }
 
-    alquileres.stream()
-        .filter(a -> a.getCliente().equals(Elcliente)
-                  && !a.getFechaInicio().isBefore(fecha1) && !a.getFechaInicio().isAfter(fecha2))
-                      .forEach(System.out::println);
-}
- 
-     public void FiltrarPorTipoFechas(String Elvehiculo, LocalDate fecha1, LocalDate fecha2) {
+    public ArrayList<Alquiler> FiltrarPorClienteFechas(Cliente Elcliente, LocalDate fecha1, LocalDate fecha2) {
 
-    alquileres.stream()
+        ArrayList<Alquiler> filtrado = alquileres.stream()
+            .filter(a -> a.getCliente().equals(Elcliente)
+                      && !a.getFechaInicio().isBefore(fecha1) && !a.getFechaInicio().isAfter(fecha2))
+            .collect(Collectors.toCollection(ArrayList::new));
+        return filtrado;
+    }
+
+     public ArrayList<Alquiler> FiltrarPorTipoFechas(String Elvehiculo, LocalDate fecha1, LocalDate fecha2) {
+        
+       ArrayList<Alquiler> filtrado = alquileres.stream()
         .filter(a -> a.getVehiculo().getTipo().equals(Elvehiculo)
                   && !a.getFechaInicio().isBefore(fecha1) && !a.getFechaInicio().isAfter(fecha2))
-        .forEach(System.out::println);
+        .collect(Collectors.toCollection(ArrayList::new));
+
+        return filtrado;
 }
 
 
